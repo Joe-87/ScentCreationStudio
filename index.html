@@ -520,6 +520,44 @@
     @media (max-width:860px) {
       .lecturer-mini-grid { grid-template-columns: 1fr; gap: 12px; }
     }
+
+    /* ===================== SPECIAL CLASS POP-UP ===================== */
+    .sc-popup {
+      position:fixed; inset:0; z-index:300;
+      display:flex; align-items:center; justify-content:center;
+      padding:20px;
+      background:rgba(24,62,114,.72);
+      backdrop-filter:blur(3px);
+      opacity:0; visibility:hidden;
+      transition:opacity .35s ease, visibility 0s linear .35s;
+    }
+    .sc-popup.open { opacity:1; visibility:visible; transition:opacity .35s ease; }
+    .sc-popup-box {
+      position:relative;
+      width:min(92vw, 560px, calc(100vh - 80px));
+      aspect-ratio:1/1;
+      transform:translateY(14px) scale(.97);
+      transition:transform .35s ease;
+    }
+    .sc-popup.open .sc-popup-box { transform:none; }
+    .sc-popup-link { display:block; width:100%; height:100%; border-radius:2px; overflow:hidden; box-shadow:0 18px 60px rgba(0,0,0,.4); background:var(--cream); }
+    .sc-popup-link img { width:100%; height:100%; display:block; }
+    .sc-popup-link:focus-visible, .sc-popup-close:focus-visible { outline:3px solid var(--gold-light); outline-offset:3px; }
+    .sc-popup-close {
+      position:absolute; top:-14px; right:-14px;
+      width:38px; height:38px; border-radius:50%;
+      border:none; cursor:pointer;
+      background:var(--white); color:var(--navy);
+      box-shadow:0 4px 14px rgba(0,0,0,.3);
+      display:flex; align-items:center; justify-content:center;
+      transition:background .2s, color .2s;
+    }
+    .sc-popup-close:hover { background:var(--red); color:var(--white); }
+    .sc-popup-close svg { width:16px; height:16px; }
+    @media (max-width:640px) { .sc-popup-close { top:-12px; right:-6px; } }
+    @media (prefers-reduced-motion:reduce) {
+      .sc-popup, .sc-popup-box { transition:none; }
+    }
   </style>
   <link rel="preload" as="image" href="https://res.cloudinary.com/dcpwxlrl4/image/upload/h_180,q_auto,f_auto/v1783353697/Logo_Collab.png"/>
 </head>
@@ -843,6 +881,18 @@
   </div>
 </footer>
 
+<!-- ══════════ SPECIAL CLASS POP-UP ══════════ -->
+<div class="sc-popup" id="scPopup" role="dialog" aria-modal="true" aria-label="คลาสพิเศษประจำปี" aria-hidden="true">
+  <div class="sc-popup-box">
+    <a class="sc-popup-link" id="scPopupLink" href="https://www.facebook.com/Scentcreationth" target="_blank" rel="noopener">
+      <img src="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_700,q_auto,f_auto/v1790233303/Detail_Popup.png" srcset="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_500,q_auto,f_auto/v1790233303/Detail_Popup.png 500w, https://res.cloudinary.com/dcpwxlrl4/image/upload/w_700,q_auto,f_auto/v1790233303/Detail_Popup.png 700w, https://res.cloudinary.com/dcpwxlrl4/image/upload/w_1000,q_auto,f_auto/v1790233303/Detail_Popup.png 1000w" sizes="(max-width:640px) 92vw, 560px" alt="คลาสพิเศษประจำปี Scent Creation Studio — ดูรายละเอียดที่ Facebook" width="1000" height="1000"/>
+    </a>
+    <button type="button" class="sc-popup-close" id="scPopupClose" aria-label="ปิด">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+  </div>
+</div>
+
 <script>
   // Smooth scroll to section
   function smoothTo(id) {
@@ -892,6 +942,63 @@
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* ── Special class pop-up ──
+     POPUP_LINK : ลิงก์ปลายทาง (แก้ href ที่ #scPopupLink ให้ตรงกันด้วย)
+     POPUP_END  : วันสุดท้ายที่แสดง รูปแบบ 'YYYY-MM-DD' (null = ไม่หมดอายุ)
+     POPUP_DELAY: หน่วงก่อนเด้ง (มิลลิวินาที)
+     POPUP_HIDE_DAYS: ปิดแล้วไม่เด้งซ้ำกี่วัน */
+  (function () {
+    const POPUP_END = '2026-11-21';
+    const POPUP_DELAY = 1500;
+    const POPUP_HIDE_DAYS = 7;
+    const KEY = 'scsSpecialPopupHiddenUntil';
+
+    const popup = document.getElementById('scPopup');
+    const link  = document.getElementById('scPopupLink');
+    const close = document.getElementById('scPopupClose');
+    if (!popup) return;
+
+    if (POPUP_END && Date.now() > new Date(POPUP_END + 'T23:59:59+07:00').getTime()) return;
+    try {
+      const until = Number(localStorage.getItem(KEY) || 0);
+      if (Date.now() < until) return;
+    } catch (e) {}
+
+    let lastFocus = null;
+
+    function hideForAWhile() {
+      try { localStorage.setItem(KEY, String(Date.now() + POPUP_HIDE_DAYS * 864e5)); } catch (e) {}
+    }
+    function openPopup() {
+      lastFocus = document.activeElement;
+      popup.classList.add('open');
+      popup.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      close.focus();
+    }
+    function closePopup() {
+      popup.classList.remove('open');
+      popup.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      hideForAWhile();
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    close.addEventListener('click', closePopup);
+    popup.addEventListener('click', e => { if (e.target === popup) closePopup(); });
+    link.addEventListener('click', hideForAWhile);
+    document.addEventListener('keydown', e => {
+      if (!popup.classList.contains('open')) return;
+      if (e.key === 'Escape') closePopup();
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        (document.activeElement === close ? link : close).focus();
+      }
+    });
+
+    window.addEventListener('load', () => setTimeout(openPopup, POPUP_DELAY));
+  })();
 </script>
 </body>
 </html>
