@@ -336,7 +336,8 @@
       <!-- INTRO — rendered by JS below -->
       <div id="intro-grid">
         <div class="masonry-item" data-cat="intro">
-          <img src="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_800,q_auto,f_auto/Intro43.jpg" srcset="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_400,q_auto,f_auto/Intro43.jpg 400w, https://res.cloudinary.com/dcpwxlrl4/image/upload/w_700,q_auto,f_auto/Intro43.jpg 700w, https://res.cloudinary.com/dcpwxlrl4/image/upload/w_800,q_auto,f_auto/Intro43.jpg 800w" sizes="(max-width:560px) 92vw, (max-width:900px) 46vw, 31vw" alt="Introduction Course" fetchpriority="high"/>
+          <img src="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_800,q_auto,f_auto/Intro66.jpg" srcset="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_400,q_auto,f_auto/Intro66.jpg 400w, https://res.cloudinary.com/dcpwxlrl4/image/upload/w_700,q_auto,f_auto/Intro66.jpg 700w, https://res.cloudinary.com/dcpwxlrl4/image/upload/w_800,q_auto,f_auto/Intro66.jpg 800w" sizes="(max-width:560px) 92vw, (max-width:900px) 46vw, 31vw" alt="Introduction Course" fetchpriority="high"/>
+          <span class="date-label">20 – 21 November 2026</span>
         </div>
       </div>
 
@@ -647,7 +648,12 @@
       {n:'Intro26'},{n:'Intro27'},{n:'Intro28'},{n:'Intro29'},{n:'Intro30'},
       {n:'Intro31'},{n:'Intro32'},{n:'Intro33'},{n:'Intro34'},{n:'Intro35'},
       {n:'Intro36'},{n:'Intro37'},{n:'Intro38'},{n:'Intro39'},{n:'Intro40'},
-      {n:'Intro41'},{n:'Intro42'},{n:'Intro43'}
+      {n:'Intro41'},{n:'Intro42'},{n:'Intro43'},
+      {n:'Intro44',d:'22 – 23 May 2026'},{n:'Intro45',d:'22 – 23 May 2026'},{n:'Intro46',d:'22 – 23 May 2026'},
+      {n:'Intro47',d:'26 – 27 June 2026'},{n:'Intro48',d:'26 – 27 June 2026'},{n:'Intro49',d:'26 – 27 June 2026'},{n:'Intro50',d:'26 – 27 June 2026'},
+      {n:'Intro51',d:'14 – 15 August 2026'},{n:'Intro52',d:'14 – 15 August 2026'},{n:'Intro53',d:'14 – 15 August 2026'},{n:'Intro54',d:'14 – 15 August 2026'},{n:'Intro55',d:'14 – 15 August 2026'},{n:'Intro56',d:'14 – 15 August 2026'},
+      {n:'Intro57',d:'18 – 19 September 2026'},{n:'Intro58',d:'18 – 19 September 2026'},{n:'Intro59',d:'18 – 19 September 2026'},{n:'Intro60',d:'18 – 19 September 2026'},{n:'Intro61',d:'18 – 19 September 2026'},
+      {n:'Intro62',d:'20 – 21 November 2026'},{n:'Intro63',d:'20 – 21 November 2026'},{n:'Intro64',d:'20 – 21 November 2026'},{n:'Intro65',d:'20 – 21 November 2026'},{n:'Intro66',d:'20 – 21 November 2026'},{n:'Intro67',d:'20 – 21 November 2026'},{n:'Intro68',d:'20 – 21 November 2026'},{n:'Intro69',d:'20 – 21 November 2026'}
     ],
     adv2024: [
       {n:'Advanced1',d:'Nov 2024'},{n:'Advanced2',d:'Nov 2024'},{n:'Advanced3',d:'Nov 2024'},
@@ -729,7 +735,10 @@
   /* Intro: load more (batch 24) */
   const INTRO_BATCH = 24;
   let introLoaded = 0;
-  const introList = [...photos.intro].reverse();
+  /* Pinned photo shows first. If you change it, also update the static <img> and date in #intro-grid */
+  const INTRO_PINNED = 'Intro66';
+  const introList = [...photos.intro].reverse()
+    .sort((a, b) => (b.n === INTRO_PINNED) - (a.n === INTRO_PINNED));
 
   function renderIntroPhotos(start, end) {
     const grid = document.getElementById('intro-grid');
@@ -739,7 +748,7 @@
       div.dataset.cat = 'intro';
       div.style.opacity = '0';
       div.style.transform = 'translateY(16px)';
-      div.innerHTML = cldImg(item.n, 'Introduction Course');
+      div.innerHTML = `${cldImg(item.n, 'Introduction Course')}${item.d ? `<span class="date-label">${item.d}</span>` : ''}`;
       grid.appendChild(div);
       setTimeout(() => {
         div.style.transition = 'opacity .45s ease, transform .45s ease';
