@@ -288,7 +288,11 @@
 <div class="year-tabs-bar" id="yearTabsBar">
   <div class="wrap">
     <div class="year-tabs">
-      <button class="year-tab active" onclick="switchYear('2025', this)">
+      <button class="year-tab active" onclick="switchYear('2026', this)">
+        <span class="year-label">2026</span>
+      </button>
+      <div class="tab-divider"></div>
+      <button class="year-tab" onclick="switchYear('2025', this)">
         <span class="year-label">2025</span>
       </button>
       <div class="tab-divider"></div>
@@ -296,7 +300,11 @@
         <span class="year-label">2024</span>
       </button>
     </div>
-    <div class="adv-sub-tabs show" id="advSubTabs2025">
+    <div class="adv-sub-tabs show" id="advSubTabs2026">
+      <button class="adv-sub-tab active" onclick="switchAdvSub('2026-atelier1', this, '2026')">Atelier des Belles Fleurs<span class="adv-sub-date">22 October 2026</span></button>
+      <button class="adv-sub-tab" onclick="switchAdvSub('2026-atelier2', this, '2026')">Atelier des Belles Fleurs<span class="adv-sub-date">23 October 2026</span></button>
+    </div>
+    <div class="adv-sub-tabs" id="advSubTabs2025">
       <button class="adv-sub-tab active" onclick="switchAdvSub('2025-wine', this, '2025')">Make Scents of Wine<span class="adv-sub-date">1 – 2 November 2025</span></button>
       <button class="adv-sub-tab" onclick="switchAdvSub('2025-pastry', this, '2025')">French Pastries<span class="adv-sub-date">3 – 4 November 2025</span></button>
       <button class="adv-sub-tab" onclick="switchAdvSub('2025-greeting', this, '2025')">Greeting Thai Fragrance Community<span class="adv-sub-date">2 November 2025</span></button>
@@ -347,6 +355,22 @@
 
     <!-- ADVANCED PANELS -->
     <div class="advanced-panels" id="advancedPanels">
+
+      <!-- 2026 -->
+      <div class="advanced-panel active" id="panel-2026">
+        <div class="adv-sub-panel active" id="panel-2026-atelier1">
+          <div class="guest-hero">
+            <img src="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_1300,q_auto,f_auto/2Atelier1.jpg" srcset="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_700,q_auto,f_auto/2Atelier1.jpg 700w, https://res.cloudinary.com/dcpwxlrl4/image/upload/w_1300,q_auto,f_auto/2Atelier1.jpg 1300w" sizes="(max-width: 700px) 92vw, 1160px" alt="Atelier des Belles Fleurs — 22 October 2026" loading="lazy" style="object-position:center 30%;"/>
+          </div>
+          <div class="masonry" id="atelier1-grid"></div>
+        </div>
+        <div class="adv-sub-panel" id="panel-2026-atelier2">
+          <div class="guest-hero">
+            <img src="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_1300,q_auto,f_auto/2Atelier1.jpg" srcset="https://res.cloudinary.com/dcpwxlrl4/image/upload/w_700,q_auto,f_auto/2Atelier1.jpg 700w, https://res.cloudinary.com/dcpwxlrl4/image/upload/w_1300,q_auto,f_auto/2Atelier1.jpg 1300w" sizes="(max-width: 700px) 92vw, 1160px" alt="Atelier des Belles Fleurs — 23 October 2026" loading="lazy" style="object-position:center 30%;"/>
+          </div>
+          <div class="masonry" id="atelier2-grid"></div>
+        </div>
+      </div>
 
       <!-- 2024 -->
       <div class="advanced-panel active" id="panel-2024">
@@ -541,14 +565,15 @@
       masonry.style.display = 'none';
       advancedPanels.classList.add('show');
       yearTabsBar.classList.add('show');
-      /* default to 2025 */
+      /* default to 2026 */
       document.querySelectorAll('.year-tab').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.advanced-panel').forEach(p => p.classList.remove('active'));
-      const defaultYearBtn = document.querySelector('.year-tab[onclick*="2025"]');
+      const defaultYearBtn = document.querySelector('.year-tab[onclick*="2026"]');
       if (defaultYearBtn) defaultYearBtn.classList.add('active');
-      const panel2025 = document.getElementById('panel-2025');
-      if (panel2025) panel2025.classList.add('active');
-      document.getElementById('advSubTabs2025').classList.add('show');
+      const panel2026 = document.getElementById('panel-2026');
+      if (panel2026) panel2026.classList.add('active');
+      document.querySelectorAll('.adv-sub-tabs').forEach(t => t.classList.remove('show'));
+      document.getElementById('advSubTabs2026').classList.add('show');
     } else if (cat === 'guest') {
       masonry.style.display = 'none';
       guestPanels.classList.add('show');
@@ -655,6 +680,9 @@
       {n:'Intro57',d:'18 – 19 September 2026'},{n:'Intro58',d:'18 – 19 September 2026'},{n:'Intro59',d:'18 – 19 September 2026'},{n:'Intro60',d:'18 – 19 September 2026'},{n:'Intro61',d:'18 – 19 September 2026'},
       {n:'Intro62',d:'20 – 21 November 2026'},{n:'Intro63',d:'20 – 21 November 2026'},{n:'Intro64',d:'20 – 21 November 2026'},{n:'Intro65',d:'20 – 21 November 2026'},{n:'Intro66',d:'20 – 21 November 2026'},{n:'Intro67',d:'20 – 21 November 2026'},{n:'Intro68',d:'20 – 21 November 2026'},{n:'Intro69',d:'20 – 21 November 2026'}
     ],
+    /* Atelier1–75 and 2Atelier2–60 (2Atelier1 is the top image of both tabs, set in HTML) */
+    atelier1: Array.from({length:75}, (_, i) => ({n:'Atelier' + (i + 1)})),
+    atelier2: Array.from({length:59}, (_, i) => ({n:'2Atelier' + (i + 2)})),
     adv2024: [
       {n:'Advanced1',d:'Nov 2024'},{n:'Advanced2',d:'Nov 2024'},{n:'Advanced3',d:'Nov 2024'},
       {n:'Advanced4',d:'Nov 2024'},{n:'Advanced5',d:'Nov 2024'},{n:'Advanced6',d:'Nov 2024'},
@@ -767,6 +795,8 @@
 
   /* Init all grids (index 0 already in HTML as the LCP image) */
   renderIntroPhotos(1, Math.min(INTRO_BATCH, introList.length));
+  renderGrid('atelier1', 'atelier1-grid', 'advanced');
+  renderGrid('atelier2', 'atelier2-grid', 'advanced');
   renderGrid('adv2024',  'adv2024-grid',  'advanced');
   renderGrid('wine',     'wine-grid',     'advanced');
   renderGrid('pastry',   'pastry-grid',   'advanced');
