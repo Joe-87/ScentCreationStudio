@@ -122,11 +122,9 @@
 
     /* ===================== PROMO BAR (class banner, 3 lines + buttons) ===================== */
     .promo-bar {
-      margin-top:72px;
       display:flex; align-items:center; justify-content:center;
-      padding:10px 0;
-      background:var(--off-white);
-      border-bottom:1px solid var(--border);
+      padding:clamp(24px,3vw,36px) 0 0;
+      background:var(--white);
       position:relative; z-index:5;
     }
     .promo-inner {
@@ -185,6 +183,7 @@
 
     /* ── PAGE HERO ── */
     .page-hero {
+      padding-top:72px;
       background:var(--navy);
       position:relative; overflow:hidden;
       min-height:320px;
@@ -217,7 +216,7 @@
     .page-hero-inner p { font-size:16px; color:rgba(255,255,255,.65); line-height:1.85; max-width:500px; }
 
     /* ── POSTER SECTION ── */
-    .poster-section { padding:var(--pad) 0; background:var(--white); }
+    .poster-section { padding:clamp(36px,4vw,56px) 0 var(--pad); background:var(--white); }
     .poster-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,6vw,80px); align-items:start; }
 
     .poster-frame {
@@ -475,6 +474,19 @@
   <a href="https://m.me/Scentcreationth" target="_blank" style="color:var(--red);">Contact Us</a>
 </div>
 
+<main>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-inner">
+      <span class="eyebrow">✦ Official Cinquième Sens Curriculum · Bangkok</span>
+      <h1>Introduction to<br><em>Perfume Creation</em></h1>
+      <p>A two-day immersive programme designed for beginners — no chemistry background required. Explore fragrance ingredients, olfactive training, and the art of perfumery.</p>
+    </div>
+  </div>
+</section>
+
 <!-- PROMO BAR (คลาสประจำเดือน) — เปลี่ยนรอบเรียนต้องแก้ที่ index.html ด้วย -->
 <div class="promo-bar">
   <div class="promo-inner">
@@ -496,19 +508,6 @@
     </span>
   </div>
 </div>
-
-<main>
-
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="wrap">
-    <div class="page-hero-inner">
-      <span class="eyebrow">✦ Official Cinquième Sens Curriculum · Bangkok</span>
-      <h1>Introduction to<br><em>Perfume Creation</em></h1>
-      <p>A two-day immersive programme designed for beginners — no chemistry background required. Explore fragrance ingredients, olfactive training, and the art of perfumery.</p>
-    </div>
-  </div>
-</section>
 
 <!-- POSTER + DETAILS -->
 <section class="poster-section">
